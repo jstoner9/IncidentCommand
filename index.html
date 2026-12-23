@@ -34,7 +34,7 @@ main{padding:22px;max-width:1500px;width:100%;margin:auto}.pagehead{display:flex
 </head>
 <body>
 <header class="top">
- <div class="brand"><div class="brandmark">✚</div><div>FIRE COMMAND <span style="font-size:11px;font-weight:500;color:#b8c4ce">INCIDENT MANAGEMENT</span></div></div>
+ <div class="brand"><div class="brandmark">✚</div><div>MARION VFC <span style="font-size:11px;font-weight:500;color:#b8c4ce">COMMAND WORKSHEET</span></div></div>
  <div class="topmeta"><span id="saveStatus" class="status">● Saved on this device</span><span id="clock"></span></div>
 </header>
 <div class="shell">
@@ -77,7 +77,7 @@ main{padding:22px;max-width:1500px;width:100%;margin:auto}.pagehead{display:flex
   <div class="field full"><label>Incident address / location</label><input data-bind="incident.address" placeholder="Street address, municipality"></div>
   <div class="field"><label>Dispatch date & time</label><input type="datetime-local" data-bind="incident.dispatch"></div>
   <div class="field"><label>Incident commander</label><input data-bind="incident.commander" placeholder="Name / radio designation"></div>
-  <div class="field"><label>Command channel / talkgroup</label><input data-bind="incident.channel"></div>
+  <div class="field"><label>Command channel / talkgroup</label><select data-bind="command.channel"><option value="">Select type</option><option>OPS 3</option><option>OPS 4</option><option>OPS 5</option><option>OPS 8</option><option>OPS 11</option><option>OPS 14</option></select></div>
   <div class="field"><label>Staging location</label><input data-bind="incident.staging"></div>
   <div class="field"><label>Operational period start</label><input type="datetime-local" data-bind="incident.periodStart"></div>
   <div class="field"><label>Operational period end</label><input type="datetime-local" data-bind="incident.periodEnd"></div>
