@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17212b">
+<title>Fire Command | Incident Command</title>
+<style>
+:root{--bg:#eef2f5;--panel:#fff;--ink:#17212b;--muted:#647383;--line:#d9e0e6;--nav:#17212b;--red:#b42318;--red2:#d92d20;--amber:#b54708;--green:#067647;--blue:#175cd3;--soft:#f5f7f9;--shadow:0 5px 18px #17212b12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.top{background:var(--nav);color:white;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;box-shadow:var(--shadow)}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px;letter-spacing:.2px}.brandmark{width:36px;height:36px;border-radius:10px;background:var(--red);display:grid;place-items:center;font-size:20px}
+.topmeta{display:flex;align-items:center;gap:10px;color:#d8e0e7;font-size:13px}.status{border:1px solid #526170;border-radius:30px;padding:5px 10px}
+.shell{display:grid;grid-template-columns:225px minmax(0,1fr);min-height:calc(100vh - 64px)}
+nav{background:#202d39;color:#d7e0e8;padding:18px 12px}.navlabel{font-size:11px;text-transform:uppercase;letter-spacing:1.2px;color:#91a0ad;padding:8px 10px}
+.navbtn{width:100%;border:0;background:transparent;color:inherit;text-align:left;padding:11px 12px;border-radius:8px;margin:2px 0;display:flex;gap:11px;align-items:center}.navbtn:hover,.navbtn.active{background:#344555;color:white}.navbtn .ico{width:20px;text-align:center}
+main{padding:22px;max-width:1500px;width:100%;margin:auto}.pagehead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px;flex-wrap:wrap}.eyebrow{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;font-weight:700}h1{font-size:26px;margin:2px 0 3px}h2{font-size:18px;margin:0 0 14px}h3{font-size:15px;margin:0 0 10px}.sub{color:var(--muted);font-size:13px}
+.btn{border:1px solid var(--line);background:white;color:var(--ink);padding:9px 13px;border-radius:8px;font-weight:650}.btn:hover{background:#f7f9fb}.btn.primary{background:var(--red);border-color:var(--red);color:white}.btn.dark{background:#263746;color:white;border-color:#263746}.btn.danger{color:var(--red);border-color:#f1c5c1}.btn.small{padding:6px 9px;font-size:12px}.actions{display:flex;gap:8px;flex-wrap:wrap}
+.grid{display:grid;gap:14px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:15px}.cols{grid-template-columns:1.25fr .75fr}.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow);min-width:0}.statnum{font-size:27px;font-weight:800;line-height:1.2}.statlabel{color:var(--muted);font-size:12px;font-weight:650;text-transform:uppercase;letter-spacing:.5px;margin-top:5px}
+.fieldgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}label{font-size:12px;font-weight:700;color:#43515e}input,select,textarea{width:100%;border:1px solid #cbd5df;border-radius:7px;padding:9px 10px;background:white;color:var(--ink);min-width:0}textarea{min-height:76px;resize:vertical}input:focus,select:focus,textarea:focus{outline:2px solid #f5b6b1;border-color:var(--red)}
+.section{display:none}.section.active{display:block}.sectionbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:600px}th,td{text-align:left;padding:10px 9px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);background:#f8fafb}td{font-size:13px}.empty{text-align:center;color:var(--muted);padding:24px}
+.pill{display:inline-block;padding:3px 8px;border-radius:30px;font-size:11px;font-weight:750;background:#eef2f6;color:#475467}.pill.red{background:#fee4e2;color:#b42318}.pill.green{background:#dcfae6;color:#067647}.pill.amber{background:#fef0c7;color:#93370d}.pill.blue{background:#dbeafe;color:#1d4ed8}
+.itemlist{display:flex;flex-direction:column;gap:8px}.item{border:1px solid var(--line);border-radius:9px;padding:10px;display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.item strong{display:block}.item small{color:var(--muted)}
+.notice{padding:11px 13px;border-radius:8px;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;font-size:13px;margin-bottom:14px}
+.timeline{border-left:2px solid #d7dee5;margin:4px 0 0 8px;padding-left:17px}.event{position:relative;padding:0 0 15px}.event:before{content:"";position:absolute;left:-23px;top:5px;width:9px;height:9px;background:var(--red);border:2px solid white;border-radius:50%}.event time{font-size:11px;color:var(--muted);font-weight:700}.event p{margin:3px 0;font-size:13px}
+.modal{position:fixed;inset:0;background:#10182099;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}.modal.open{display:flex}.dialog{background:white;border-radius:13px;padding:20px;width:min(620px,100%);max-height:90vh;overflow:auto;box-shadow:0 20px 60px #0004}.dialoghead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.footer{font-size:11px;color:var(--muted);padding:16px 2px}.hidden{display:none!important}
+@media(max-width:850px){.shell{grid-template-columns:1fr}nav{display:flex;overflow:auto;padding:8px;gap:4px;position:sticky;top:0;z-index:3}.navlabel{display:none}.navbtn{white-space:nowrap;width:auto;margin:0;padding:9px 11px}.navbtn .ico{display:none}main{padding:14px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{grid-template-columns:1fr}}
+@media(max-width:520px){.fieldgrid,.two{grid-template-columns:1fr}.field.full{grid-column:auto}.top{padding:11px 13px}.topmeta{width:100%;justify-content:space-between}h1{font-size:22px}.stats{gap:8px}.card{padding:13px}}
+@media print{body{background:white}.top,nav,.no-print,.btn{display:none!important}.shell{display:block}main{padding:0;max-width:none}.section{display:none!important}#overview{display:block!important}.card{box-shadow:none;break-inside:avoid}.stats{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="brand"><div class="brandmark">✚</div><div>FIRE COMMAND <span style="font-size:11px;font-weight:500;color:#b8c4ce">INCIDENT MANAGEMENT</span></div></div>
+ <div class="topmeta"><span id="saveStatus" class="status">● Saved on this device</span><span id="clock"></span></div>
+</header>
+<div class="shell">
+<nav class="no-print">
+ <div class="navlabel">Command workspace</div>
+ <button class="navbtn active" data-page="overview"><span class="ico">▦</span>Overview</button>
+ <button class="navbtn" data-page="incident"><span class="ico">⌖</span>Incident information</button>
+ <button class="navbtn" data-page="resources"><span class="ico">🚒</span>Apparatus & resources</button>
+ <button class="navbtn" data-page="personnel"><span class="ico">♟</span>Personnel accountability</button>
+ <button class="navbtn" data-page="tactics"><span class="ico">☷</span>Strategy & tactics</button>
+ <button class="navbtn" data-page="safety"><span class="ico">⚠</span>Safety & hazards</button>
+ <button class="navbtn" data-page="log"><span class="ico">◷</span>Incident log</button>
+ <div class="navlabel" style="margin-top:14px">Data tools</div>
+ <button class="navbtn" id="exportBtn"><span class="ico">⇩</span>Export backup</button>
+ <button class="navbtn" id="importBtn"><span class="ico">⇧</span>Import backup</button>
+ <button class="navbtn" id="printBtn"><span class="ico">▤</span>Print overview</button>
+</nav>
+<main>
+<section class="section active" id="overview">
+ <div class="pagehead"><div><div class="eyebrow">Command dashboard</div><h1 id="dashTitle">Incident Command</h1><div class="sub" id="dashAddress">No incident location entered</div></div><div class="actions no-print"><button class="btn" onclick="showPage('incident')">Edit incident</button><button class="btn primary" onclick="openModal('logModal')">＋ Log event</button></div></div>
+ <div class="notice"><strong>Operational reminder:</strong> This application is a local recordkeeping aid. Follow your department SOPs, incident command procedures, radio communications, and established accountability practices. It does not replace a formal personnel accountability system.</div>
+ <div class="grid stats">
+  <div class="card"><div class="statnum" id="statUnits">0</div><div class="statlabel">Units recorded</div></div>
+  <div class="card"><div class="statnum" id="statPeople">0</div><div class="statlabel">Personnel recorded</div></div>
+  <div class="card"><div class="statnum" id="statTasks">0</div><div class="statlabel">Active assignments</div></div>
+  <div class="card"><div class="statnum" id="statHazards">0</div><div class="statlabel">Hazards identified</div></div>
+ </div>
+ <div class="grid cols">
+  <div class="card"><h2>Incident snapshot</h2><div class="fieldgrid" id="snapshot"></div><div style="margin-top:15px" class="actions no-print"><button class="btn small" onclick="showPage('resources')">Manage resources</button><button class="btn small" onclick="showPage('personnel')">Account for personnel</button><button class="btn small" onclick="showPage('tactics')">View tactical plan</button></div></div>
+  <div class="card"><div class="sectionbar"><h2>Recent activity</h2><button class="btn small no-print" onclick="showPage('log')">Full log</button></div><div id="recentLog" class="timeline"><div class="empty">No activity recorded yet.</div></div></div>
+ </div>
+ <div class="footer">Local device storage • No information is transmitted to a server • Export a backup regularly.</div>
+</section>
+
+<section class="section" id="incident">
+ <div class="pagehead"><div><div class="eyebrow">Command workspace</div><h1>Incident information</h1><div class="sub">Record the incident identity, command structure, and operational period.</div></div></div>
+ <div class="card"><div class="fieldgrid">
+  <div class="field"><label>Incident name / number</label><input data-bind="incident.name" placeholder="e.g. Structure Fire - Main Street"></div>
+  <div class="field"><label>Incident type</label><select data-bind="incident.type"><option value="">Select type</option><option>Structure Fire</option><option>Vehicle Fire</option><option>Brush / Wildland Fire</option><option>Hazmat</option><option>Rescue / Extrication</option><option>Alarm / Investigation</option><option>Other</option></select></div>
+  <div class="field full"><label>Incident address / location</label><input data-bind="incident.address" placeholder="Street address, municipality"></div>
+  <div class="field"><label>Dispatch date & time</label><input type="datetime-local" data-bind="incident.dispatch"></div>
+  <div class="field"><label>Incident commander</label><input data-bind="incident.commander" placeholder="Name / radio designation"></div>
+  <div class="field"><label>Command channel / talkgroup</label><input data-bind="incident.channel"></div>
+  <div class="field"><label>Staging location</label><input data-bind="incident.staging"></div>
+  <div class="field"><label>Operational period start</label><input type="datetime-local" data-bind="incident.periodStart"></div>
+  <div class="field"><label>Operational period end</label><input type="datetime-local" data-bind="incident.periodEnd"></div>
+  <div class="field"><label>Current strategy</label><select data-bind="incident.strategy"><option value="">Not selected</option><option>Offensive</option><option>Defensive</option><option>Transitional</option><option>Investigation / Nothing showing</option></select></div>
+  <div class="field"><label>Command post</label><input data-bind="incident.commandPost"></div>
+  <div class="field full"><label>Initial conditions / situation report</label><textarea data-bind="incident.situation" placeholder="Building conditions, fire location, exposures, life hazards, access, water supply..."></textarea></div>
+ </div></div>
+</section>
+
+<section class="section" id="resources">
+ <div class="pagehead"><div><div class="eyebrow">Command workspace</div><h1>Apparatus & resources</h1><div class="sub">Track responding, staged, assigned, and released resources.</div></div><button class="btn primary no-print" onclick="openModal('unitModal')">＋ Add unit</button></div>
+ <div class="card"><div class="tablewrap"><table><thead><tr><th>Unit</th><th>Type</th><th>Status</th><th>Assignment / location</th><th>Officer</th><th></th></tr></thead><tbody id="unitRows"></tbody></table></div></div>
+</section>
+
+<section class="section" id="personnel">
+ <div class="pagehead"><div><div class="eyebrow">Command workspace</div><h1>Personnel accountability</h1><div class="sub">Record members, crew assignments, supervisors, and accountability status.</div></div><button class="btn primary no-print" onclick="openModal('personModal')">＋ Add personnel</button></div>
+ <div class="notice">Use your department's established PAR procedure and radio communications. A status recorded here is not an independently verified PAR.</div>
+ <div class="card"><div class="tablewrap"><table><thead><tr><th>Name</th><th>Unit / crew</th><th>Supervisor</th><th>Assignment</th><th>Status</th><th></th></tr></thead><tbody id="personRows"></tbody></table></div></div>
+ <div class="card" style="margin-top:14px"><div class="sectionbar"><h2>Personnel accountability report (PAR)</h2><button class="btn small no-print" onclick="recordPAR()">Record PAR event</button></div><p class="sub">Record a PAR check in the incident log. Confirm the result over the radio and with your established accountability method.</p></div>
+</section>
+
+<section class="section" id="tactics">
+ <div class="pagehead"><div><div class="eyebrow">Command workspace</div><h1>Strategy & tactical assignments</h1><div class="sub">Document incident objectives, divisions, groups, and work assignments.</div></div><button class="btn primary no-print" onclick="openModal('taskModal')">＋ Add assignment</button></div>
+ <div class="card" style="margin-bottom:14px"><div class="fieldgrid">
+  <div class="field"><label>Incident objectives</label><textarea data-bind="tactics.objectives" placeholder="1. Life safety&#10;2. Incident stabilization&#10;3. Property conservation"></textarea></div>
+  <div class="field"><label>Strategy / priorities / benchmarks</label><textarea data-bind="tactics.benchmarks" placeholder="Current strategy, benchmarks, trigger points, resource needs..."></textarea></div>
+ </div></div>
+ <div class="card"><div class="tablewrap"><table><thead><tr><th>Division / group</th><th>Assignment</th><th>Assigned unit(s)</th><th>Supervisor</th><th>Status</th><th></th></tr></thead><tbody id="taskRows"></tbody></table></div></div>
+</section>
+
+<section class="section" id="safety">
+ <div class="pagehead"><div><div class="eyebrow">Command workspace</div><h1>Safety & hazards</h1><div class="sub">Identify hazards, controls, and safety actions.</div></div><button class="btn primary no-print" onclick="openModal('hazardModal')">＋ Add hazard</button></div>
+ <div class="card"><div class="tablewrap"><table><thead><tr><th>Hazard</th><th>Location / exposure</th><th>Control / mitigation</th><th>Risk</th><th>Status</th><th></th></tr></thead><tbody id="hazardRows"></tbody></table></div></div>
+ <div class="card" style="margin-top:14px"><h2>Safety reminders</h2><div class="fieldgrid">
+  <div class="field"><label>Emergency traffic / evacuation channel</label><input data-bind="safety.emergencyChannel"></div>
+  <div class="field"><label>RIT / rescue group assignment</label><input data-bind="safety.rit"></div>
+  <div class="field"><label>Accountability location</label><input data-bind="safety.accountability"></div>
+  <div class="field"><label>Rehab location</label><input data-bind="safety.rehab"></div>
+  <div class="field full"><label>Additional safety notes</label><textarea data-bind="safety.notes"></textarea></div>
+ </div></div>
+</section>
+
+<section class="section" id="log">
+ <div class="pagehead"><div><div class="eyebrow">Command workspace</div><h1>Incident log</h1><div class="sub">Maintain a time-stamped record of significant actions and decisions.</div></div><button class="btn primary no-print" onclick="openModal('logModal')">＋ Add log entry</button></div>
+ <div class="card"><div class="tablewrap"><table><thead><tr><th>Time</th><th>Category</th><th>Entry</th><th>Recorded by</th><th></th></tr></thead><tbody id="logRows"></tbody></table></div></div>
+</section>
+</main>
+</div>
+
+<div class="modal" id="unitModal"><div class="dialog"><div class="dialoghead"><h2>Add apparatus / resource</h2><button class="btn small" onclick="closeModal('unitModal')">✕</button></div><div class="fieldgrid">
+ <div class="field"><label>Unit identifier</label><input id="uName" placeholder="Engine 8-1"></div><div class="field"><label>Resource type</label><select id="uType"><option>Engine</option><option>Truck / Ladder</option><option>Rescue</option><option>Tanker</option><option>Brush</option><option>Ambulance</option><option>Command</option><option>Chief / Officer</option><option>Other</option></select></div>
+ <div class="field"><label>Status</label><select id="uStatus"><option>On scene</option><option>Responding</option><option>Staged</option><option>Assigned</option><option>Out of service</option><option>Released</option></select></div><div class="field"><label>Officer</label><input id="uOfficer"></div>
+ <div class="field full"><label>Assignment / location</label><input id="uAssignment"></div>
+ </div><div class="actions" style="margin-top:16px"><button class="btn primary" onclick="addUnit()">Save unit</button><button class="btn" onclick="closeModal('unitModal')">Cancel</button></div></div></div>
+
+<div class="modal" id="personModal"><div class="dialog"><div class="dialoghead"><h2>Add personnel</h2><button class="btn small" onclick="closeModal('personModal')">✕</button></div><div class="fieldgrid">
+ <div class="field"><label>Name</label><input id="pName"></div><div class="field"><label>Unit / crew</label><input id="pUnit" placeholder="Engine 8-1"></div>
+ <div class="field"><label>Supervisor</label><input id="pSupervisor"></div><div class="field"><label>Status</label><select id="pStatus"><option>Accounted for</option><option>Responding</option><option>Staged</option><option>Assigned</option><option>Rehab</option><option>Unavailable</option><option>Unknown - verify</option></select></div>
+ <div class="field full"><label>Assignment / location</label><input id="pAssignment"></div>
+ </div><div class="actions" style="margin-top:16px"><button class="btn primary" onclick="addPerson()">Save personnel</button><button class="btn" onclick="closeModal('personModal')">Cancel</button></div></div></div>
+
+<div class="modal" id="taskModal"><div class="dialog"><div class="dialoghead"><h2>Add tactical assignment</h2><button class="btn small" onclick="closeModal('taskModal')">✕</button></div><div class="fieldgrid">
+ <div class="field"><label>Division / group</label><input id="tDivision" placeholder="Division A / Fire Attack"></div><div class="field"><label>Assigned unit(s)</label><input id="tUnits"></div>
+ <div class="field full"><label>Assignment</label><textarea id="tAssignment"></textarea></div><div class="field"><label>Supervisor</label><input id="tSupervisor"></div><div class="field"><label>Status</label><select id="tStatus"><option>Assigned</option><option>In progress</option><option>Complete</option><option>Unable to complete</option><option>On hold</option></select></div>
+ </div><div class="actions" style="margin-top:16px"><button class="btn primary" onclick="addTask()">Save assignment</button><button class="btn" onclick="closeModal('taskModal')">Cancel</button></div></div></div>
+
+<div class="modal" id="hazardModal"><div class="dialog"><div class="dialoghead"><h2>Add hazard</h2><button class="btn small" onclick="closeModal('hazardModal')">✕</button></div><div class="fieldgrid">
+ <div class="field"><label>Hazard</label><input id="hName" placeholder="Downed electrical wires"></div><div class="field"><label>Risk level</label><select id="hRisk"><option>Low</option><option>Moderate</option><option>High</option><option>Immediate threat</option></select></div>
+ <div class="field full"><label>Location / exposure</label><input id="hLocation"></div><div class="field full"><label>Control / mitigation</label><textarea id="hControl"></textarea></div><div class="field"><label>Status</label><select id="hStatus"><option>Active</option><option>Controlled</option><option>Resolved</option></select></div>
+ </div><div class="actions" style="margin-top:16px"><button class="btn primary" onclick="addHazard()">Save hazard</button><button class="btn" onclick="closeModal('hazardModal')">Cancel</button></div></div></div>
+
+<div class="modal" id="logModal"><div class="dialog"><div class="dialoghead"><h2>Add incident log entry</h2><button class="btn small" onclick="closeModal('logModal')">✕</button></div><div class="fieldgrid">
+ <div class="field"><label>Time</label><input type="datetime-local" id="lTime"></div><div class="field"><label>Category</label><select id="lCategory"><option>General</option><option>Command</option><option>Strategy</option><option>Benchmark</option><option>Resource</option><option>Personnel / PAR</option><option>Safety</option><option>Notification</option><option>Transfer of command</option></select></div>
+ <div class="field full"><label>Event / action / decision</label><textarea id="lText" placeholder="Record a significant event, decision, notification, or benchmark..."></textarea></div><div class="field full"><label>Recorded by</label><input id="lBy" placeholder="Name / position"></div>
+ </div><div class="actions" style="margin-top:16px"><button class="btn primary" onclick="addLog()">Save log entry</button><button class="btn" onclick="closeModal('logModal')">Cancel</button></div></div></div>
+<input type="file" id="fileInput" accept="application/json" class="hidden">
+<script>
+const KEY='fireCommandApp_v1';
+const blank=()=>({incident:{name:'',type:'',address:'',dispatch:'',commander:'',channel:'',staging:'',periodStart:'',periodEnd:'',strategy:'',commandPost:'',situation:''},units:[],people:[],tasks:[],hazards:[],log:[],tactics:{objectives:'',benchmarks:''},safety:{emergencyChannel:'',rit:'',accountability:'',rehab:'',notes:''}});
+let db=load();
+function load(){try{return {...blank(),...JSON.parse(localStorage.getItem(KEY)||'{}')};}catch(e){return blank();}}
+function save(){localStorage.setItem(KEY,JSON.stringify(db));document.getElementById('saveStatus').textContent='● Saved on this device';render();}
+function val(id){return document.getElementById(id).value.trim();}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function stamp(v){if(!v)return '—';const d=new Date(v);return isNaN(d)?v:d.toLocaleString();}
+function nowLocal(){const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,16);}
+function showPage(id){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.navbtn[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===id));window.scrollTo(0,0);}
+document.querySelectorAll('.navbtn[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.querySelectorAll('[data-bind]').forEach(el=>{const path=el.dataset.bind.split('.');el.value=path.reduce((o,k)=>o?.[k],db)||'';el.addEventListener('input',()=>{let o=db;path.slice(0,-1).forEach(k=>o=o[k]);o[path.at(-1)]=el.value;save();});});
+function openModal(id){if(id==='logModal')document.getElementById('lTime').value=nowLocal();document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+function addUnit(){if(!val('uName'))return alert('Enter a unit identifier.');db.units.push({id:crypto.randomUUID(),name:val('uName'),type:val('uType'),status:val('uStatus'),officer:val('uOfficer'),assignment:val('uAssignment')});['uName','uOfficer','uAssignment'].forEach(x=>document.getElementById(x).value='');closeModal('unitModal');save();}
+function addPerson(){if(!val('pName'))return alert('Enter a personnel name.');db.people.push({id:crypto.randomUUID(),name:val('pName'),unit:val('pUnit'),supervisor:val('pSupervisor'),status:val('pStatus'),assignment:val('pAssignment')});['pName','pUnit','pSupervisor','pAssignment'].forEach(x=>document.getElementById(x).value='');closeModal('personModal');save();}
+function addTask(){if(!val('tAssignment'))return alert('Enter an assignment.');db.tasks.push({id:crypto.randomUUID(),division:val('tDivision'),units:val('tUnits'),assignment:val('tAssignment'),supervisor:val('tSupervisor'),status:val('tStatus')});['tDivision','tUnits','tAssignment','tSupervisor'].forEach(x=>document.getElementById(x).value='');closeModal('taskModal');save();}
+function addHazard(){if(!val('hName'))return alert('Enter a hazard.');db.hazards.push({id:crypto.randomUUID(),name:val('hName'),risk:val('hRisk'),location:val('hLocation'),control:val('hControl'),status:val('hStatus')});['hName','hLocation','hControl'].forEach(x=>document.getElementById(x).value='');closeModal('hazardModal');save();}
+function addLog(){if(!val('lText'))return alert('Enter a log entry.');db.log.unshift({id:crypto.randomUUID(),time:document.getElementById('lTime').value||nowLocal(),category:val('lCategory'),text:val('lText'),by:val('lBy')});document.getElementById('lText').value='';closeModal('logModal');save();}
+function recordPAR(){db.log.unshift({id:crypto.randomUUID(),time:nowLocal(),category:'Personnel / PAR',text:'PAR check initiated/recorded. Confirm results through established radio and accountability procedures.',by:db.incident.commander||'Command'});save();showPage('log');}
+function removeItem(collection,id){if(confirm('Delete this record?')){db[collection]=db[collection].filter(x=>x.id!==id);save();}}
+function updateItem(collection,id,key,value){const x=db[collection].find(x=>x.id===id);if(x){x[key]=value;save();}}
+function statusPill(s){let c=/complete|accounted|controlled|resolved|released/i.test(s)?'green':/high|immediate|unknown|out of service/i.test(s)?'red':/progress|assigned|moderate|staged/i.test(s)?'amber':'blue';return `<span class="pill ${c}">${esc(s)}</span>`;}
+function render(){
+ const i=db.incident;document.getElementById('dashTitle').textContent=i.name||'Incident Command';document.getElementById('dashAddress').textContent=i.address||'No incident location entered';
+ document.getElementById('statUnits').textContent=db.units.filter(x=>x.status!=='Released').length;document.getElementById('statPeople').textContent=db.people.length;document.getElementById('statTasks').textContent=db.tasks.filter(x=>!['Complete','Unable to complete'].includes(x.status)).length;document.getElementById('statHazards').textContent=db.hazards.filter(x=>x.status==='Active').length;
+ const fields=[['Incident',i.name],['Type',i.type],['Incident commander',i.commander],['Dispatch',stamp(i.dispatch)],['Strategy',i.strategy],['Command channel',i.channel],['Staging',i.staging],['Operational period',i.periodStart?stamp(i.periodStart)+' – '+stamp(i.periodEnd):'—']];
+ document.getElementById('snapshot').innerHTML=fields.map(([k,v])=>`<div><div class="eyebrow">${esc(k)}</div><div>${esc(v||'—')}</div></div>`).join('');
+ document.getElementById('unitRows').innerHTML=db.units.length?db.units.map(x=>`<tr><td><strong>${esc(x.name)}</strong></td><td>${esc(x.type)}</td><td>${statusPill(x.status)}</td><td>${esc(x.assignment||'—')}</td><td>${esc(x.officer||'—')}</td><td><button class="btn small danger" onclick="removeItem('units','${x.id}')">Delete</button></td></tr>`).join(''):`<tr><td colspan="6" class="empty">No apparatus or resources recorded.</td></tr>`;
+ document.getElementById('personRows').innerHTML=db.people.length?db.people.map(x=>`<tr><td><strong>${esc(x.name)}</strong></td><td>${esc(x.unit||'—')}</td><td>${esc(x.supervisor||'—')}</td><td>${esc(x.assignment||'—')}</td><td><select onchange="updateItem('people','${x.id}','status',this.value)">${['Accounted for','Responding','Staged','Assigned','Rehab','Unavailable','Unknown - verify'].map(s=>`<option ${x.status===s?'selected':''}>${s}</option>`).join('')}</select></td><td><button class="btn small danger" onclick="removeItem('people','${x.id}')">Delete</button></td></tr>`).join(''):`<tr><td colspan="6" class="empty">No personnel recorded.</td></tr>`;
+ document.getElementById('taskRows').innerHTML=db.tasks.length?db.tasks.map(x=>`<tr><td><strong>${esc(x.division||'—')}</strong></td><td>${esc(x.assignment)}</td><td>${esc(x.units||'—')}</td><td>${esc(x.supervisor||'—')}</td><td><select onchange="updateItem('tasks','${x.id}','status',this.value)">${['Assigned','In progress','Complete','Unable to complete','On hold'].map(s=>`<option ${x.status===s?'selected':''}>${s}</option>`).join('')}</select></td><td><button class="btn small danger" onclick="removeItem('tasks','${x.id}')">Delete</button></td></tr>`).join(''):`<tr><td colspan="6" class="empty">No tactical assignments recorded.</td></tr>`;
+ document.getElementById('hazardRows').innerHTML=db.hazards.length?db.hazards.map(x=>`<tr><td><strong>${esc(x.name)}</strong></td><td>${esc(x.location||'—')}</td><td>${esc(x.control||'—')}</td><td>${statusPill(x.risk)}</td><td><select onchange="updateItem('hazards','${x.id}','status',this.value)">${['Active','Controlled','Resolved'].map(s=>`<option ${x.status===s?'selected':''}>${s}</option>`).join('')}</select></td><td><button class="btn small danger" onclick="removeItem('hazards','${x.id}')">Delete</button></td></tr>`).join(''):`<tr><td colspan="6" class="empty">No hazards recorded.</td></tr>`;
+ document.getElementById('logRows').innerHTML=db.log.length?db.log.map(x=>`<tr><td>${esc(stamp(x.time))}</td><td>${statusPill(x.category)}</td><td>${esc(x.text)}</td><td>${esc(x.by||'—')}</td><td><button class="btn small danger" onclick="removeItem('log','${x.id}')">Delete</button></td></tr>`).join(''):`<tr><td colspan="5" class="empty">No log entries recorded.</td></tr>`;
+ const recent=db.log.slice(0,5);document.getElementById('recentLog').innerHTML=recent.length?recent.map(x=>`<div class="event"><time>${esc(stamp(x.time))} · ${esc(x.category)}</time><p>${esc(x.text)}</p></div>`).join(''):`<div class="empty">No activity recorded yet.</div>`;
+}
+document.getElementById('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='fire-command-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href);};
+document.getElementById('importBtn').onclick=()=>document.getElementById('fileInput').click();
+document.getElementById('fileInput').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!d.incident||!Array.isArray(d.units)||!Array.isArray(d.people))throw Error();if(confirm('Import this backup and replace the current incident data?')){db={...blank(),...d};save();document.querySelectorAll('[data-bind]').forEach(el=>{const v=el.dataset.bind.split('.').reduce((o,k)=>o?.[k],db);el.value=v||'';});}}catch(err){alert('That file does not appear to be a valid Fire Command backup.');}e.target.value='';};
+document.getElementById('printBtn').onclick=()=>{showPage('overview');window.print();};
+function tick(){document.getElementById('clock').textContent=new Date().toLocaleString();}tick();setInterval(tick,1000);render();
+if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+</script>
+</body>
+</html>
