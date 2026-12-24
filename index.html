@@ -79,8 +79,6 @@ main{padding:22px;max-width:1500px;width:100%;margin:auto}.pagehead{display:flex
   <div class="field"><label>Incident commander</label><input data-bind="incident.commander" placeholder="Name / radio designation"></div>
   <div class="field"><label>Command channel / talkgroup</label><select data-bind="command.channel"><option value="">Select type</option><option>OPS 3</option><option>OPS 4</option><option>OPS 5</option><option>OPS 8</option><option>OPS 11</option><option>OPS 14</option></select></div>
   <div class="field"><label>Staging location</label><input data-bind="incident.staging"></div>
-  <div class="field"><label>Operational period start</label><input type="datetime-local" data-bind="incident.periodStart"></div>
-  <div class="field"><label>Operational period end</label><input type="datetime-local" data-bind="incident.periodEnd"></div>
   <div class="field"><label>Current strategy</label><select data-bind="incident.strategy"><option value="">Not selected</option><option>Offensive</option><option>Defensive</option><option>Transitional</option><option>Investigation / Nothing showing</option></select></div>
   <div class="field"><label>Command post</label><input data-bind="incident.commandPost"></div>
   <div class="field full"><label>Initial conditions / situation report</label><textarea data-bind="incident.situation" placeholder="Building conditions, fire location, exposures, life hazards, access, water supply..."></textarea></div>
@@ -88,8 +86,8 @@ main{padding:22px;max-width:1500px;width:100%;margin:auto}.pagehead{display:flex
 </section>
 
 <section class="section" id="resources">
- <div class="pagehead"><div><div class="eyebrow">Command workspace</div><h1>Apparatus & resources</h1><div class="sub">Track responding, staged, assigned, and released resources.</div></div><button class="btn primary no-print" onclick="openModal('unitModal')">＋ Add unit</button></div>
- <div class="card"><div class="tablewrap"><table><thead><tr><th>Unit</th><th>Type</th><th>Status</th><th>Assignment / location</th><th>Officer</th><th></th></tr></thead><tbody id="unitRows"></tbody></table></div></div>
+ <div class="pagehead"><div><div class="eyebrow">Command workspace</div><h1>Apparatus & Resources</h1><div class="sub">Track responding, staged, assigned, and released resources.</div></div><button class="btn primary no-print" onclick="openModal('unitModal')">＋ Add unit</button></div>
+ <div class="card"><div class="tablewrap"><table><thead><tr><th>Unit</th><th>Type</th><th>Status</th><th>Assignment / Location</th><th></th></tr></thead><tbody id="unitRows"></tbody></table></div></div>
 </section>
 
 <section class="section" id="personnel">
