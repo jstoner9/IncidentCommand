@@ -39,23 +39,22 @@ main{padding:22px;max-width:1500px;width:100%;margin:auto}.pagehead{display:flex
 </header>
 <div class="shell">
 <nav class="no-print">
- <div class="navlabel">Command workspace</div>
- <button class="navbtn active" data-page="overview"><span class="ico">▦</span>Overview</button>
- <button class="navbtn" data-page="incident"><span class="ico">⌖</span>Incident information</button>
- <button class="navbtn" data-page="resources"><span class="ico">🚒</span>Apparatus & resources</button>
- <button class="navbtn" data-page="personnel"><span class="ico">♟</span>Personnel accountability</button>
- <button class="navbtn" data-page="tactics"><span class="ico">☷</span>Strategy & tactics</button>
- <button class="navbtn" data-page="safety"><span class="ico">⚠</span>Safety & hazards</button>
- <button class="navbtn" data-page="log"><span class="ico">◷</span>Incident log</button>
- <div class="navlabel" style="margin-top:14px">Data tools</div>
- <button class="navbtn" id="exportBtn"><span class="ico">⇩</span>Export backup</button>
- <button class="navbtn" id="importBtn"><span class="ico">⇧</span>Import backup</button>
- <button class="navbtn" id="printBtn"><span class="ico">▤</span>Print overview</button>
+ <div class="navlabel">Command Workspace</div>
+ <button class="navbtn active" data-page="overview"></span>Overview</button>
+ <button class="navbtn" data-page="incident"></span>Incident Information</button>
+ <button class="navbtn" data-page="resources"></span>Apparatus & Resources</button>
+ <button class="navbtn" data-page="personnel"></span>Personnel Accountability</button>
+ <button class="navbtn" data-page="tactics"></span>Strategy & Tactics</button>
+ <button class="navbtn" data-page="safety"></span>Safety & Hazards</button>
+ <button class="navbtn" data-page="log"></span>Incident Log</button>
+ <div class="navlabel" style="margin-top:14px">Data Tools</div>
+ <button class="navbtn" id="exportBtn"></span>Export Backup</button>
+ <button class="navbtn" id="importBtn"></span>Import Backup</button>
+ <button class="navbtn" id="printBtn"></span>Print Overview</button>
 </nav>
 <main>
 <section class="section active" id="overview">
  <div class="pagehead"><div><div class="eyebrow">Command dashboard</div><h1 id="dashTitle">Incident Command</h1><div class="sub" id="dashAddress">No incident location entered</div></div><div class="actions no-print"><button class="btn" onclick="showPage('incident')">Edit incident</button><button class="btn primary" onclick="openModal('logModal')">＋ Log event</button></div></div>
- </div>
  <div class="grid stats">
   <div class="card"><div class="statnum" id="statUnits">0</div><div class="statlabel">Units recorded</div></div>
   <div class="card"><div class="statnum" id="statPeople">0</div><div class="statlabel">Personnel recorded</div></div>
