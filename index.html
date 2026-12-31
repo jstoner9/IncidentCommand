@@ -88,12 +88,11 @@ main{padding:22px;max-width:1500px;width:100%;margin:auto}.pagehead{display:flex
 
 <section class="section" id="resources">
  <div class="pagehead"><div><div class="eyebrow">Command workspace</div><h1>Apparatus & resources</h1><div class="sub">Track responding, staged, assigned, and released resources.</div></div><button class="btn primary no-print" onclick="openModal('unitModal')">＋ Add unit</button></div>
- <div class="card"><div class="tablewrap"><table><thead><tr><th>Unit</th><th>Type</th><th>Status</th><th>Assignment / location</th><th>Officer</th><th></th></tr></thead><tbody id="unitRows"></tbody></table></div></div>
+ <div class="card"><div class="tablewrap"><table><thead><tr><th>Unit</th><th>Type</th><th>Status</th><th>Assignment / location</th><th>Staffing</th><th></th></tr></thead><tbody id="unitRows"></tbody></table></div></div>
 </section>
 
 <section class="section" id="personnel">
  <div class="pagehead"><div><div class="eyebrow">Command workspace</div><h1>Personnel accountability</h1><div class="sub">Record members, crew assignments, supervisors, and accountability status.</div></div><button class="btn primary no-print" onclick="openModal('personModal')">＋ Add personnel</button></div>
- <div class="notice">Use your department's established PAR procedure and radio communications. A status recorded here is not an independently verified PAR.</div>
  <div class="card"><div class="tablewrap"><table><thead><tr><th>Name</th><th>Unit / crew</th><th>Supervisor</th><th>Assignment</th><th>Status</th><th></th></tr></thead><tbody id="personRows"></tbody></table></div></div>
  <div class="card" style="margin-top:14px"><div class="sectionbar"><h2>Personnel accountability report (PAR)</h2><button class="btn small no-print" onclick="recordPAR()">Record PAR event</button></div><p class="sub">Record a PAR check in the incident log. Confirm the result over the radio and with your established accountability method.</p></div>
 </section>
